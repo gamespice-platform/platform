@@ -1,4 +1,4 @@
-[![Platform - GameSpice addon](docs/banner.png)](https://moddingcommunity.com/a/17-gs-platform)
+[![Platform - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/platform/main/docs/banner.png)](https://moddingcommunity.com/a/17-gs-platform)
 
 Joins the GameSpice identity addons into one signed-in player: who they are (GameSpice Auth), what we know about them (GameSpice User) and what they look like (GameSpice User Avatar). Each of those addons works alone; this one connects them.
 
