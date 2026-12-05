@@ -130,7 +130,10 @@ var use_backbone_avatars: bool = true
 ## without them is said once and falls back to this server's disk.
 var use_backbone_profiles: bool = true
 
-var cloud: GSCloudClient = null
+## The content client (a GSCloudClient), built in [method _build_cloud] from its script on first use: naming
+## the class in a typed field or a `.new()` made every server compile gs-cloud's 42 scripts (~390 KB), which
+## only a client with content sources ever runs.
+var cloud: Node = null
 var users: GSUserManager = null
 var avatars: GSAvatarManager = null
 var platform: GSPlatformHub = null
@@ -181,15 +184,20 @@ func _build_cloud() -> GSResult:
 		})
 		return GSResult.success(null)
 
-	cloud = GSCloudClient.new()
+	var client_script := _cloud_script()
+	if client_script == null:
+		GSLog.info(CHANNEL, "content delivery is off", {"why": "gs-cloud is not in this project"})
+		return GSResult.success(null)
+
+	cloud = client_script.new()
 	cloud.name = "Cloud"
-	cloud.http_base_urls = content_urls
-	cloud.local_search_dirs = content_dirs
+	cloud.set(&"http_base_urls", content_urls)
+	cloud.set(&"local_search_dirs", content_dirs)
 	# Registered: the line whose absence cost four silent failures. See the class note.
-	cloud.register_service = true
+	cloud.set(&"register_service", true)
 	add_child(cloud)
 
-	var started: GSResult = await cloud.start()
+	var started: GSResult = await cloud.call(&"start")
 
 	if not started.ok:
 		# Downgraded rather than fatal: a game whose content ships in its build is the
@@ -395,9 +403,17 @@ func avatar_for(player_key: String) -> GSAvatar:
 	return null
 
 
+## gs-cloud's client script, looked up by global class name so that this file never names it.
+static func _cloud_script() -> GDScript:
+	for c: Dictionary in ProjectSettings.get_global_class_list():
+		if c.get("class") == &"GSCloudClient":
+			return load(c.get("path")) as GDScript
+	return null
+
+
 func describe() -> Dictionary:
 	return {
-		"cloud": cloud.describe() if cloud != null else {},
+		"cloud": cloud.call(&"describe") if cloud != null else {},
 		"users": users.describe() if users != null else {},
 		"avatars": avatars.describe() if avatars != null else {},
 		"platform": platform.describe() if platform != null else {},
