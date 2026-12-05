@@ -212,11 +212,12 @@ func _resolve_profile(player: GSPlatformPlayer) -> bool:
 			player.refuse(resolved.error)
 			return false
 
-		GSLog.warn(
-			CHANNEL,
-			"could not resolve a profile; admitting without one",
-			{"error": str(resolved.error)}
-		)
+		# A guest on a server with guest profiles off has no profile by design; only a signed-in account losing its profile is a warning.
+		var no_profile_fields := {"error": str(resolved.error)}
+		if player.is_guest():
+			GSLog.debug(CHANNEL, "guest has no profile; admitting without one", no_profile_fields)
+		else:
+			GSLog.warn(CHANNEL, "could not resolve a profile; admitting without one", no_profile_fields)
 		player.stage = GSPlatformPlayer.Stage.PROFILED
 		return true
 
