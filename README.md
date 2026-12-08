@@ -4,10 +4,26 @@ Joins the GameSpice identity addons into one signed-in player: who they are (Gam
 
 Requires [GameSpice Core](https://github.com/gamespice-platform/core) and [GameSpice Server](https://github.com/gamespice-platform/server). It finds GameSpice Auth, GameSpice User and GameSpice User Avatar at runtime and works with any subset, including none.
 
-## Install
+## What it does
+
+| Feature | State |
+| --- | --- |
+| One signed-in player from identity, profile and avatar (`GSPlatformHub.admit`) | Works |
+| Scoped player key used by every other addon | Works |
+| Display name from the profile, falling back to the identity | Works |
+| Avatar resolved and entitlement-checked | Works |
+| Server module that admits every connection (`gs_platform_module.gd`) | Works |
+| Graceful behaviour when an identity addon is missing | Works |
+
+## Install / Getting started
 
 1. Copy `addons/gs_platform/` and `addons/gs_core/` into your project, plus whichever of GameSpice Auth, GameSpice User and GameSpice User Avatar you want.
 2. Enable them in *Project > Project Settings > Plugins*.
+
+```bash
+git clone https://github.com/gamespice-platform/platform
+cp -r platform/addons/gs_platform your-project/addons/   # then enable the plugin; copy gs_core too
+```
 
 ## Use
 
