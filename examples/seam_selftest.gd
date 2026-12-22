@@ -306,6 +306,11 @@ func _identity_variants() -> void:
 	await get_tree().process_frame
 	GSRegistry.clear()
 
+	await _identity_from_site()
+
+
+## With the host's integration credential: avatars come from the site.
+func _identity_from_site() -> void:
 	# With an integration credential avatars come from the SITE, not a local file. A plain
 	# object with a config stands in for GameSpice Auth's client; the registry lookup is duck-typed.
 	var credential := GSAuthConfig.new()
