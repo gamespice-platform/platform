@@ -47,6 +47,7 @@ extends Node
 ## [code]GSGameModule[/code] loads the platform module itself.
 
 const CHANNEL := "platform.identity"
+const _DefaultAvatar := preload("gs_platform_default_avatar.gd")
 
 @export_group("Content")
 
@@ -86,9 +87,13 @@ const CHANNEL := "platform.identity"
 ##
 ## [b]The game's own, never a second one.[/b] A game's renderer conforms every document to
 ## its schema before drawing it, so a manager validating against a different schema would
-## accept avatars the renderer then silently rewrote. Null builds no avatar manager, and
-## nobody has an avatar — which GameSpice Platform already answers.
+## accept avatars the renderer then silently rewrote. Null takes the site's own schema while
+## [member use_default_avatar_schema] is on.
 var avatar_schema: GSAvatarSchema = null
+
+## A game with no [member avatar_schema] keeps members' site avatars (slots face, top, legs) as
+## they are. Off, it has no avatar manager and nobody has an avatar.
+@export var use_default_avatar_schema: bool = true
 
 ## `func(player_key: StringName) -> GSAvatar`: the avatar a player with none of their own
 ## gets. Unset, [method GSAvatarSchema.default_avatar] — which dresses everybody alike.
@@ -249,6 +254,9 @@ func _build_users() -> GSResult:
 
 
 func _build_avatars() -> GSResult:
+	if avatar_schema == null and use_default_avatar_schema:
+		avatar_schema = _DefaultAvatar.schema()
+
 	if avatar_schema == null:
 		GSLog.info(CHANNEL, "no avatars", {"reason": "the game gave no avatar schema"})
 		return GSResult.success(null)

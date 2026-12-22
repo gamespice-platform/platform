@@ -25,5 +25,9 @@ extends RefCounted
 ## which is still a [GSUserManager], so nothing a game called changed meaning and OLDEST
 ## stays.
 
-const LEVEL := 5
+##
+## 6: [member GSPlatformIdentity.use_default_avatar_schema] and the built-in avatar schema
+## (`gs_platform_default_avatar.gd`): a game with no schema of its own now gets an avatar
+## manager, so `avatar_for` is no longer null there.
+const LEVEL := 6
 const OLDEST := 1

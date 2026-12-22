@@ -4,7 +4,7 @@ extends "res://examples/seam_selftest_base.gd"
 ## mocked, and checks the handoffs: a game server must never see an account id, only its
 ## scoped derivation, and the avatar is filed under that. Run: `res://examples/seam_selftest.tscn`.
 
-const CHECKS := 91
+const CHECKS := 92
 
 ## Sections entered against sections that ran to their last line, and against this. A
 ## runtime error inside a section aborts that function and nothing says so; a section that
@@ -279,13 +279,27 @@ func _test_game_identity() -> void:
 
 ## A game with no avatars, and a host whose avatars come from the site.
 func _identity_variants() -> void:
-	# No manager, and null is the honest answer.
+	# No schema of its own: the built-in one, so site avatars still resolve.
+	var plain := GSPlatformIdentity.new()
+	add_child(plain)
+	var plain_ready: GSResult = await plain.setup()
+	_check(
+		plain_ready.ok and plain.avatars != null,
+		"a game with no schema of its own gets the built-in one",
+		str(plain_ready.error)
+	)
+	plain.queue_free()
+	await get_tree().process_frame
+	GSRegistry.clear()
+
+	# Opted out: no manager, and null is the honest answer.
 	var bare := GSPlatformIdentity.new()
+	bare.use_default_avatar_schema = false
 	add_child(bare)
 	var bare_ready: GSResult = await bare.setup()
 	_check(
 		bare_ready.ok and bare.avatars == null and bare.avatar_for("u1") == null,
-		"no schema builds no avatar manager, and nobody has an avatar",
+		"with the default off, no schema builds no avatar manager",
 		str(bare_ready.error)
 	)
 	bare.queue_free()
