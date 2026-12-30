@@ -1,6 +1,8 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # Design
 
-Why gs-platform is shaped the way it is. The platform design it implements is [PLATFORM.md](../../../PLATFORM.md).
+Why gs-platform is shaped the way it is. The platform design it implements is [PLATFORM.md](../../../../PLATFORM.md).
 
 ## Why this exists
 

@@ -104,6 +104,11 @@ Every game in the collection vendors it, and each admits its players through `GS
 
 The whole collection is at [zeesgames.com](https://zeesgames.com).
 
+## Documentation
+
+- [`docs/design.md`](docs/design.md): Why gs-platform is shaped the way it is.
+- [`docs/history.md`](docs/history.md): Bugs worth recognising if they come back.
+
 ## Status
 
 GameSpice is still a big work in progress and in active development. A lot of it works, but it is not ready yet.
