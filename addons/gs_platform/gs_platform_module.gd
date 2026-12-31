@@ -304,7 +304,7 @@ func _cmd_name(ctx: GSCmdContext) -> void:
 	# The profile changed and the session did not, so the game went on calling them by the
 	# old name: in chat, on the scoreboard, over their head. Applied here the way admission
 	# applies it, and announced, because only the game knows where it drew the name.
-	var session := server.session_by_userid(userid) if server != null else null
+	var session: GSClientSession = server.session_by_userid(userid) if server != null else null
 
 	if session != null and platform.config.apply_profile_name:
 		session.display_name = str(renamed.value)
