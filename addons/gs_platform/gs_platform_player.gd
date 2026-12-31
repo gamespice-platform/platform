@@ -1,5 +1,5 @@
 class_name GSPlatformPlayer
-extends RefCounted
+extends GSSimPlatformPlayer
 
 ## Everything the platform knows about one connected person, in one place.
 ##
@@ -86,45 +86,8 @@ static func for_identity(p_identity: Object) -> GSPlatformPlayer:
 
 ## The scoped id everything below GameSpice Auth keys on.
 ##
-## Empty until the profile resolves. [b]Never the account id[/b] — see the class
-## documentation for why that distinction is the whole point.
-func key() -> String:
-	return profile.user_key if profile != null else ""
-
-
 ## The account id GameSpice Auth issued. Global, and it must not leave this object.
 ##
-## Named to be conspicuous at the call site: anything that stores, logs or transmits
-## this is undoing the scoping. It exists because admission needs it exactly once, to
-## derive the scoped key.
-func account_uid() -> String:
-	return str(identity.get("uid")) if identity != null else ""
-
-
-func is_guest() -> bool:
-	return identity != null and bool(identity.get("is_guest"))
-
-
-func display_name() -> String:
-	if profile != null and profile.display_name != "":
-		return profile.display_name
-
-	if identity != null:
-		var supplied := str(identity.get("display_name"))
-		if supplied != "":
-			return supplied
-
-	return "unnamed"
-
-
-func is_ready() -> bool:
-	return stage == Stage.READY
-
-
-func was_refused() -> bool:
-	return stage == Stage.REFUSED
-
-
 func refuse(error: GSError) -> void:
 	stage = Stage.REFUSED
 	refusal = error

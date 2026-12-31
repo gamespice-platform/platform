@@ -150,37 +150,6 @@ func _module_unload() -> void:
 
 # --- The join --------------------------------------------------------------
 
-func _on_client_state_changed(session: GSClientSession) -> void:
-	# An identity means GameSpice Server has finished authenticating. Every later state
-	# change also carries one, which is why the in-flight guard exists rather than
-	# matching on a specific state: a session announced past the PROFILE stage (an older
-	# server, an adopted session, an identity that changed) is still admitted, late.
-	if session.identity == null:
-		return
-
-	# A refusal is announced too (REJECTED), with the identity still on it; admitting a
-	# session that is on its way out read the stores again for nobody.
-	if not session.is_active():
-		return
-
-	# The hub belongs to whatever built it, and a game change may have freed it. Admitting
-	# through a freed hub crashed the server; a module left without one admits nobody.
-	if not is_instance_valid(platform):
-		return
-
-	if _admitting.has(session.userid) or _keys_by_userid.has(session.userid):
-		return
-
-	_admitting[session.userid] = true
-
-	# Claimed now, synchronously, from inside GameSpice Server's own announcement: the server
-	# looks at the holds as soon as its handlers return, and one taken after an await
-	# would find the player already downloading.
-	var gated := _hold(session)
-
-	_admit(session, gated)
-
-
 ## Holds [param session] in GameSpice Server's PROFILE stage. False when it is not in the stage
 ## or the server has no such stage, which means admission runs after the spawn.
 ##
@@ -221,16 +190,6 @@ func _on_admission_budget(session: GSClientSession, budget: float) -> void:
 func _required() -> bool:
 	return platform != null and platform.config != null \
 		and (platform.config.require_avatar or platform.config.require_profile)
-
-
-## Ends this module's hold, if it still has one. The server sends the player on once
-## nobody else holds them.
-func _release(session: GSClientSession) -> void:
-	if _holding.get(session.userid) != session:
-		return
-	_holding.erase(session.userid)
-	if server != null and server.has_method("release_profile"):
-		server.call("release_profile", session, HOLD)
 
 
 ## Runs admission for one session.
@@ -314,34 +273,7 @@ func gates_spawn() -> bool:
 	return server != null and server.has_method("hold_profile")
 
 
-func _on_client_disconnected(session: GSClientSession, _reason: String) -> void:
-	var key: String = _keys_by_userid.get(session.userid, "")
-
-	_admitting.erase(session.userid)
-	_holding.erase(session.userid)
-
-	if key == "":
-		return
-
-	_keys_by_userid.erase(session.userid)
-	platform.release(key)
-
-
 # --- Lookups ---------------------------------------------------------------
-
-## The platform state for a GameSpice Server session, or null.
-func player_for(session: GSClientSession) -> GSPlatformPlayer:
-	if session == null:
-		return null
-
-	var carried: Variant = session.data.get("platform")
-
-	return carried if carried is GSPlatformPlayer else null
-
-
-func key_for_userid(userid: int) -> String:
-	return _keys_by_userid.get(userid, "")
-
 
 # --- Console ---------------------------------------------------------------
 

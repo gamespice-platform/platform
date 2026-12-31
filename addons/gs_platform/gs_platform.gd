@@ -1,6 +1,6 @@
 @tool
 class_name GSPlatformHub
-extends Node
+extends GSSimPlatformHub
 
 ## Turns an authenticated identity into a player who can enter the world.
 ##
@@ -136,16 +136,6 @@ func _exit_tree() -> void:
 
 func is_ready() -> bool:
 	return _ready_ok
-
-
-## GameSpice User's manager, or null.
-func users() -> Object:
-	return GSRegistry.get_service(USER_SERVICE)
-
-
-## GameSpice User Avatar's manager, or null.
-func avatars() -> Object:
-	return GSRegistry.get_service(AVATAR_SERVICE)
 
 
 # --- Admission -------------------------------------------------------------
@@ -377,10 +367,6 @@ func _refuse(player: GSPlatformPlayer) -> GSResult:
 
 # --- While they are here ----------------------------------------------------
 
-func player(key: String) -> GSPlatformPlayer:
-	return _players.get(key)
-
-
 func players() -> Array[GSPlatformPlayer]:
 	var out: Array[GSPlatformPlayer] = []
 
@@ -457,26 +443,6 @@ func set_display_name(key: String, requested: String) -> GSResult:
 	return manager.call(
 		"set_display_name", target.profile, requested, target.is_guest()
 	)
-
-
-## Releases a player's platform state when they leave.
-func release(key: String) -> void:
-	var target := player(key)
-
-	if target == null:
-		return
-
-	_players.erase(key)
-
-	var users_manager := users()
-	if users_manager != null and users_manager.has_method("release"):
-		users_manager.call("release", key)
-
-	var avatar_manager := avatars()
-	if avatar_manager != null and avatar_manager.has_method("release"):
-		avatar_manager.call("release", key)
-
-	player_released.emit(key)
 
 
 # --- Diagnostics -----------------------------------------------------------
