@@ -471,7 +471,7 @@ func _join_module_view(
 		)
 
 		# The handler awaits the profile store, so the command returns before it lands.
-		var line := "platform_name %d Grace" % sessions[0].userid
+		var line: String = "platform_name %d Grace" % sessions[0].userid
 		var renamed: GSResult = _server.console.execute(
 			line, GSCmdContext.console("platform_name", PackedStringArray())
 		)
