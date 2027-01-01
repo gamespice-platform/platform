@@ -15,7 +15,6 @@ addons/gs_platform/gs_platform.gd::_stored_avatar_exists::dynamic_call	2
 addons/gs_platform/gs_platform.gd::admit::alloc	1
 addons/gs_platform/gs_platform.gd::describe::untyped_array	1
 addons/gs_platform/gs_platform.gd::players::alloc	1
-addons/gs_platform/gs_platform.gd::release::dynamic_call	4
 addons/gs_platform/gs_platform.gd::set_avatar::dynamic_call	2
 addons/gs_platform/gs_platform.gd::set_display_name::dynamic_call	1
 addons/gs_platform/gs_platform_identity.gd::_backbone_avatar_store::alloc	1
@@ -33,16 +32,9 @@ addons/gs_platform/gs_platform_module.gd::_admit::string_build	1
 addons/gs_platform/gs_platform_module.gd::_cmd_name::alloc	1
 addons/gs_platform/gs_platform_module.gd::_cmd_name::string_build	4
 addons/gs_platform/gs_platform_module.gd::_hold::dynamic_call	3
-addons/gs_platform/gs_platform_module.gd::_release::dynamic_call	2
 addons/gs_platform/gs_platform_module.gd::gates_spawn::dynamic_call	1
-addons/gs_platform/gs_platform_module.gd::player_for::dynamic_call	1
 addons/gs_platform/gs_platform_player.gd::<members>::untyped_array	1
-addons/gs_platform/gs_platform_player.gd::account_uid::dynamic_call	1
-addons/gs_platform/gs_platform_player.gd::account_uid::string_build	1
 addons/gs_platform/gs_platform_player.gd::describe::untyped_array	1
-addons/gs_platform/gs_platform_player.gd::display_name::dynamic_call	1
-addons/gs_platform/gs_platform_player.gd::display_name::string_build	1
-addons/gs_platform/gs_platform_player.gd::is_guest::dynamic_call	1
 addons/gs_platform/gs_platform_player.gd::to_public_dict::untyped_array	1
 addons/gs_platform/gs_platform_profile_store.gd::<members>::untyped_array	1
 addons/gs_platform/gs_platform_profile_store.gd::_open::alloc	1
