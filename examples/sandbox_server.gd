@@ -472,6 +472,15 @@ func _join_module_view(
 
 		# The handler awaits the profile store, so the command returns before it lands.
 		var line := "platform_name %d Grace" % sessions[0].userid
+		var unranked := GSCmdContext.console("platform_name", PackedStringArray())
+		unranked.permissions = PackedStringArray()
+		var name_before := sessions[0].display_name
+		var denied: GSResult = _server.console.execute(line, unranked)
+		await get_tree().process_frame
+		_check(
+			not denied.ok and sessions[0].display_name == name_before and renamed_events.is_empty(),
+			"a caller with no admin flag cannot rename a player"
+		)
 		var renamed: GSResult = _server.console.execute(
 			line, GSCmdContext.console("platform_name", PackedStringArray())
 		)
