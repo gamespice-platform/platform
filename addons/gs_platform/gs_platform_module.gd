@@ -115,13 +115,13 @@ func _module_load() -> GSResult:
 	add_command(
 		"platform_status",
 		_cmd_status,
-		"Show what the platform knows about connected players."
+		"Show what the platform knows about connected players.", GSAdminFlags.GENERIC
 	)
 
 	add_command(
 		"platform_name",
 		_cmd_name,
-		"Change a player's display name: platform_name <userid> <name>"
+		"Change a player's display name: platform_name <userid> <name>", GSAdminFlags.SLAY
 	)
 
 	log_info("platform module loaded", platform.describe())
